@@ -130,7 +130,7 @@ function SC_Ejector:GetSkillEffect(p1, p2)
 	ret:AddBurst(p2,"Weapon_Load_Up",DIR_NONE)
 	
 	-- achievement triggers
-	if isRealMission() and GAME.squadTitles["TipTitle_"..GameData.ach_info.squad] == "Shell Corps" then 
+	if isRealMission() and GameData ~= nil and GAME.squadTitles["TipTitle_"..GameData.ach_info.squad] == "Shell Corps" then 
 		if not modApi.achievements:isComplete("hedera_shell_corps", "sc_ach5") then --Indecisive
 			ret:AddScript("local mission = GetCurrentMission() if mission ~= nil then if mission.sc_cores_passed == nil then LOG(\"SHELL CORPS ACH5 HOOK FAILURE\") end mission.sc_cores_passed = mission.sc_cores_passed + 1 if mission.sc_cores_passed >= 6 then modApi.achievements:trigger(\"hedera_shell_corps\",\"sc_ach5\") end end")
 		end
@@ -287,7 +287,7 @@ function SC_AngleJump:GetFinalEffect(p1, p2, p3)
 	end
 	
 	-- achievement triggers
-	if isRealMission() and GAME.squadTitles["TipTitle_"..GameData.ach_info.squad] == "Shell Corps" then 
+	if isRealMission() and GameData ~= nil and GAME.squadTitles["TipTitle_"..GameData.ach_info.squad] == "Shell Corps" then 
 		if not modApi.achievements:isComplete("hedera_shell_corps", "sc_ach1") then --Hang Ten
 			if (p1:Manhattan(p2)/2) + p2:Manhattan(p3) >= 10 then ret:AddScript("modApi.achievements:trigger(\"hedera_shell_corps\",\"sc_ach1\")") end
 		end
@@ -692,7 +692,7 @@ function SC_Jaws:GetFinalEffect(p1, p2, p3)
 	end
 	
 	-- achievement triggers
-	if isRealMission() and GAME.squadTitles["TipTitle_"..GameData.ach_info.squad] == "Shell Corps" then 
+	if isRealMission() and GameData ~= nil and GAME.squadTitles["TipTitle_"..GameData.ach_info.squad] == "Shell Corps" then 
 		if not modApi.achievements:isComplete("hedera_shell_corps", "sc_ach3") then --Unstoppable Force
 			if p1:Manhattan(p2) >= 6 and not nothrow then ret:AddScript("modApi.achievements:trigger(\"hedera_shell_corps\",\"sc_ach3\")") end
 		end
